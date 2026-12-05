@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+/* Our own design tokens: Tailwind turns these into classes like bg-brand, font-heading */
+@theme {
+  --font-heading: "Barlow Condensed", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-brand: #ff5a1f; /* main accent (orange) */
+  --color-brand-dark: #e04810; /* darker orange for hover */
+  --color-surface: #0b0b0f; /* page background */
+  --color-surface-2: #15151b; /* cards and sections */
+}
+
+/* Default look of the whole website */
+body {
+  background-color: var(--color-surface);
+  color: white;
+  font-family: var(--font-body);
+}
