@@ -106,11 +106,11 @@ const Footer = () => {
             <ul className="mt-4 space-y-4 text-white/70">
               <li className="flex items-start gap-3">
                 <FaMapMarkerAlt className="mt-1 shrink-0 text-brand" />
-                123 Fitness Street, Kolkata, India
+                Bagula Collegepara ,Bagula, Hanskhali,Nadia,wb, India, 741502
               </li>
               <li className="flex items-center gap-3">
                 <FaPhoneAlt className="shrink-0 text-brand" />
-                +91 98765 43210
+                +91 0000000000
               </li>
               <li className="flex items-center gap-3">
                 <FaEnvelope className="shrink-0 text-brand" />
