@@ -4,29 +4,30 @@ import Mainlayouts from "../layouts/Mainlayouts";
 import NotFound from "../pages/NotFound";
 import Classes from "../pages/Classes";
 import Trainers from "../pages/Trainers";
+import BMI from "../pages/BMI";
 
 const router = createBrowserRouter([
   {
     path: "/",
-   element:<Mainlayouts/>,
-    children:[
-        {
-            index:true,
-            element:<Home/>
-        },
-         {
+    element: <Mainlayouts />,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
         path: "classes", // no leading "/" for child routes
         element: <Classes />,
       },
-      {path:'trainers',
-        element:<Trainers/>
-
+      { path: "trainers", element: <Trainers /> },
+      {path:"bmi",
+        element:<BMI/>
       },
-        {
-          path:'*',
-          element:<NotFound/>
-        }
-    ]
+      {
+        path: "*",
+        element: <NotFound />,
+      },
+    ],
   },
 ]);
 export default router;
