@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import Home from "../pages/Home";
 import Mainlayouts from "../layouts/Mainlayouts";
 import NotFound from "../pages/NotFound";
+import Classes from "../pages/Classes";
 
 const router = createBrowserRouter([
   {
@@ -12,6 +13,10 @@ const router = createBrowserRouter([
             index:true,
             element:<Home/>
         },
+         {
+        path: "classes", // no leading "/" for child routes
+        element: <Classes />,
+      },
         {
           path:'*',
           element:<NotFound/>
