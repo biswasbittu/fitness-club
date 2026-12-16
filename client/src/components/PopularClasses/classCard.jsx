@@ -1,16 +1,18 @@
+import { Link } from "react-router";
 import { motion } from "framer-motion";
 import { FaClock, FaUser } from "react-icons/fa";
 
-const classCard = ({ item, index }) => {
-    return (
-         <motion.div
+// One class card. "item" is one object from the classes list, "index" is its position.
+function ClassCard({ item, index }) {
+  return (
+    <motion.div
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: (index % 4) * 0.15 }} // cards in a row come one after another
-      className="group overflow-hidden rounded-2xl border border-white/10 bg-surface transition-colors duration-300 hover:border-brand"
+      transition={{ duration: 0.6, delay: (index % 4) * 0.15 }}
+      // "relative" is needed so the invisible link below can cover the whole card
+      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-surface transition-colors duration-300 hover:border-brand"
     >
-      {/* aspect-[4/3] keeps the same image shape on every screen */}
       <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={item.image}
@@ -35,8 +37,15 @@ const classCard = ({ item, index }) => {
           </span>
         </div>
       </div>
-    </motion.div>
-    );
-};
 
-export default classCard;
+      {/* Invisible link covering the whole card: a click anywhere opens the details page */}
+      <Link
+        to={`/classes/${item.id}`}
+        aria-label={`View details of ${item.title}`}
+        className="absolute inset-0 z-10"
+      />
+    </motion.div>
+  );
+}
+
+export default ClassCard;

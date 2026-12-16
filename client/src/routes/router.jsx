@@ -7,6 +7,7 @@ import Trainers from "../pages/Trainers";
 import BMI from "../pages/BMI";
 import Contact from "../pages/Contact";
 import TrainerDetails from "../pages/TrainerDetails";
+import ClassDetails from "../components/PopularClasses/ClassDetails";
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
         path: "classes", // no leading "/" for child routes
         element: <Classes />,
       },
+      { path: "classes/:id", element: <ClassDetails /> },
       { path: "trainers", element: <Trainers /> },
        { path: "trainers/:id", element: <TrainerDetails /> },
       { path: "bmi", element: <BMI /> },
