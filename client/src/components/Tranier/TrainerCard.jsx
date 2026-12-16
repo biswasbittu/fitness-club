@@ -1,10 +1,12 @@
+import { Link } from "react-router";
 import { FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn } from "react-icons/fa";
 
 // Social icons shown on every card (links are "#" for now)
 const socials = [FaFacebookF, FaInstagram, FaTwitter, FaLinkedinIn];
-const TrainerCard = ({ trainer }) => {
-    return (
-        // "group" lets the image zoom and the icons appear when the mouse is over the card
+
+// One trainer card. "trainer" is one object from the trainers list.
+function TrainerCard({ trainer }) {
+  return (
     <div className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10">
       <img
         src={trainer.image}
@@ -13,17 +15,24 @@ const TrainerCard = ({ trainer }) => {
       />
 
       {/* Dark gradient at the bottom so the name is easy to read */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
 
-      {/* Name and role at the bottom of the card */}
-      <div className="absolute bottom-0 left-0 w-full p-5 text-center sm:p-6">
+      {/* Invisible link that covers the whole card, so a click anywhere opens the details page */}
+      <Link
+        to={`/trainers/${trainer.id}`}
+        aria-label={`View ${trainer.name}'s profile`}
+        className="absolute inset-0 z-10"
+      />
+
+      {/* Name and role. pointer-events-none lets clicks pass through to the link underneath */}
+      <div className="pointer-events-none absolute bottom-0 left-0 z-20 w-full p-5 text-center sm:p-6">
         <h3 className="font-heading text-2xl font-semibold uppercase">
           {trainer.name}
         </h3>
         <p className="text-sm font-medium text-brand">{trainer.role}</p>
 
-        {/* Social icons: always visible on touch screens, slide up on hover from lg up */}
-        <div className="mt-3 flex justify-center gap-3 transition-all duration-300 lg:translate-y-4 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+        {/* Social icons: pointer-events-auto makes only these clickable on top of the link */}
+        <div className="pointer-events-auto mt-3 flex justify-center gap-3 transition-all duration-300 lg:translate-y-4 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
           {socials.map((Icon, index) => (
             <a
               key={index}
@@ -36,7 +45,7 @@ const TrainerCard = ({ trainer }) => {
         </div>
       </div>
     </div>
-    );
-};
+  );
+}
 
 export default TrainerCard;

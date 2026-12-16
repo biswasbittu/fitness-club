@@ -154,7 +154,7 @@ function Contact() {
           <div className="mt-10 overflow-hidden rounded-2xl border border-white/10">
             <iframe
               title="Fitness Club location"
-              src="https://www.google.com/maps?q=Bogula+Sri+Krishna+College,+Hanskhali,+Nadia,+West+Bengal+741502&output=embed"
+              src="https://www.google.com/maps?q=Bogula+FITNESS+CLUB,+Hanskhali,+Nadia,+West+Bengal+741502&output=embed"
               className="h-72 w-full sm:h-96"
               loading="lazy"
             />
