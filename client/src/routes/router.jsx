@@ -5,6 +5,7 @@ import NotFound from "../pages/NotFound";
 import Classes from "../pages/Classes";
 import Trainers from "../pages/Trainers";
 import BMI from "../pages/BMI";
+import Contact from "../pages/Contact";
 
 const router = createBrowserRouter([
   {
@@ -20,8 +21,10 @@ const router = createBrowserRouter([
         element: <Classes />,
       },
       { path: "trainers", element: <Trainers /> },
-      {path:"bmi",
-        element:<BMI/>
+      { path: "bmi", element: <BMI /> },
+      {
+        path: "contact",
+        element: <Contact />,
       },
       {
         path: "*",
