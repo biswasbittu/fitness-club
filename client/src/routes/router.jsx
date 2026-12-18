@@ -8,6 +8,8 @@ import BMI from "../pages/BMI";
 import Contact from "../pages/Contact";
 import TrainerDetails from "../pages/TrainerDetails";
 import ClassDetails from "../components/PopularClasses/ClassDetails";
+import AuthLayout from "../layouts/AuthLayout";
+import Register from "../pages/Register";
 
 const router = createBrowserRouter([
   {
@@ -36,5 +38,14 @@ const router = createBrowserRouter([
       },
     ],
   },
+  {
+    element:<AuthLayout/>,
+    children:[
+      {
+        path:"register",
+        element:<Register/>
+      }
+    ]
+  }
 ]);
 export default router;

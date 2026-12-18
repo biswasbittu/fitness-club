@@ -18,7 +18,7 @@ const googleProvider = new GoogleAuthProvider(); // tells Firebase we want Googl
 function AuthProvider({ children }) {
   const [user, setUser] = useState(null); // null = nobody is logged in
   const [loading, setLoading] = useState(true); // true while Firebase checks "is someone logged in?"
-
+  const [, setTick] = useState(0); // a counter we bump to make the website redraw after a profile update
   // Create a new account with email and password
   const registerUser = (email, password) =>
     createUserWithEmailAndPassword(auth, email, password);
@@ -34,8 +34,11 @@ function AuthProvider({ children }) {
   const logoutUser = () => signOut(auth);
 
   // Save the user's name and photo on their Firebase account
-  const updateUserProfile = (name, photoURL) =>
-    updateProfile(auth.currentUser, { displayName: name, photoURL });
+  // Save the user's name and photo, then redraw so the new name shows everywhere
+  const updateUserProfile = async (name, photoURL) => {
+    await updateProfile(auth.currentUser, { displayName: name, photoURL });
+    setTick((t) => t + 1);
+  };
 
   // The watchman: Firebase calls this function every time someone logs in or out,
   // and once when the page first loads
