@@ -5,5 +5,10 @@ import "../firebase_temp/firebase.config.js";
 import './index.css'
 
 import router from './routes/router.jsx';
+import AuthProvider from './context/AuthProvider.jsx';
 
-createRoot(document.getElementById('root')).render( <RouterProvider router={router} />, )
+createRoot(document.getElementById('root')).render( 
+    <AuthProvider>
+<RouterProvider router={router}/>,
+    </AuthProvider>
+ )

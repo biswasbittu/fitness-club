@@ -18,7 +18,6 @@ const app = initializeApp(firebaseConfig);
 // "auth" is the login tool. Other files will import it to register, log in and log out users
 export const auth = getAuth(app);
 
-// TEMPORARY test line: prints our project name in the browser console. We will delete it later.
-console.log("Firebase connected to project:", app.options.projectId);
+
 
 export default app;
