@@ -1,5 +1,5 @@
 import { useState } from "react"; // to remember the form values, errors and loading state
-import { Link, useNavigate } from "react-router"; // useNavigate sends the user to another page by code
+import { Link, Navigate, useNavigate } from "react-router"; // Navigate = redirect, useNavigate = redirect by code
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
@@ -25,13 +25,19 @@ const getErrorMessage = (code) => {
 };
 
 function Register() {
-  const { registerUser, updateUserProfile, googleLogin } = useAuth(); // from the notice board
+  const { user, registerUser, updateUserProfile, googleLogin } = useAuth(); // from the notice board
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState(emptyForm);
   const [errors, setErrors] = useState({}); // example: { email: "Enter a valid email" }
   const [showPassword, setShowPassword] = useState(false); // eye button: show or hide password
   const [submitting, setSubmitting] = useState(false); // true while waiting for Firebase
+
+  // Already logged in? No need to register again, go to Home.
+  // (This must stay AFTER all the useState lines above.)
+  if (user) {
+    return <Navigate to="/" replace />;
+  }
 
   // Runs on every keystroke: updates only the field that changed
   const handleChange = (e) => {

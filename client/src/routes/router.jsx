@@ -10,6 +10,7 @@ import TrainerDetails from "../pages/TrainerDetails";
 import ClassDetails from "../components/PopularClasses/ClassDetails";
 import AuthLayout from "../layouts/AuthLayout";
 import Register from "../pages/Register";
+import Login from "../pages/Login";
 
 const router = createBrowserRouter([
   {
@@ -44,6 +45,10 @@ const router = createBrowserRouter([
       {
         path:"register",
         element:<Register/>
+      },
+      {
+        path:"login",
+        element:<Login/>
       }
     ]
   }
