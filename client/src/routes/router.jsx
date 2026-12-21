@@ -11,6 +11,8 @@ import ClassDetails from "../components/PopularClasses/ClassDetails";
 import AuthLayout from "../layouts/AuthLayout";
 import Register from "../pages/Register";
 import Login from "../pages/Login";
+import PrivateRoute from "./PrivateRoute";
+import Dashboard from "../pages/Dashboard";
 
 const router = createBrowserRouter([
   {
@@ -51,6 +53,16 @@ const router = createBrowserRouter([
         element:<Login/>
       }
     ]
-  }
+  },
+  {
+    element: (
+      <PrivateRoute>
+        <Mainlayouts />
+      </PrivateRoute>
+    ),
+    children: [
+      { path: "dashboard", element: <Dashboard /> },
+      // future private pages (booking, profile...) will be added here
+    ],}
 ]);
 export default router;
