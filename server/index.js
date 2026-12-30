@@ -4,7 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import connectDB from "./config/db.js";
-
+import userRoutes from "./routes/userRoutes.js";
 
 
 dotenv.config();
@@ -19,7 +19,7 @@ app.use(
 );
 
 app.use(express.json({ limit: "10kb" }));
-
+app.use("/api/users",userRoutes)
 // Root Route
 app.get("/", (req, res) => {
   res.send("Fitness Club Server is running");
